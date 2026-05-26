@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrey Tomin - Systems Architect & DevOps Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Outfit:wght@600;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --border-color: rgba(255, 255, 255, 0.07);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.6);
+            --accent-blue: #00f2fe;
+            --accent-purple: #4f46e5;
+            --accent-glow: rgba(0, 242, 254, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Abstract Background Glows */
+        .ambient-glow-1 {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.12) 0%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .ambient-glow-2 {
+            position: absolute;
+            top: 40%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.08) 0%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        header {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #ffffff, var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 6rem 1.5rem 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-pretitle {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, #ffffff, var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.85rem 2rem;
+            border-radius: 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple), #3b32b3);
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.35);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.02);
+            color: #ffffff;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-blue);
+        }
+
+        /* Projects Section */
+        .section-projects {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 6rem 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(20px);
+        }
+
+        @media (min-width: 768px) {
+            .project-card {
+                flex-direction: row;
+            }
+            .project-info {
+                flex: 1.2;
+            }
+            .project-preview {
+                flex: 0.8;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        .project-card:hover {
+            border-color: rgba(0, 242, 254, 0.2);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .project-tag {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-blue);
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .project-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .tech-item {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .project-icon-box {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(0, 242, 254, 0.1));
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Skills Section */
+        .section-skills {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-cols: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .skills-grid {
+                grid-template-cols: repeat(3, 1fr);
+            }
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .skill-category {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list li::before {
+            content: '▹';
+            color: var(--accent-blue);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 1.5rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            margin-left: 1rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <header>
+        <div class="nav-logo">Tomin.dev</div>
+        <nav class="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="mailto:support@devopsterminal.app">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="hero-pretitle">Hello, my name is</span>
+            <h1>Andrey Tomin.<br><span>I build infrastructure for scale.</span></h1>
+            <p class="hero-desc">Systems Architect and DevOps Engineer specializing in building secure, high-performance applications, local security architectures, and scalable automation tools.</p>
+            <div class="cta-group">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="mailto:support@devopsterminal.app" class="btn btn-secondary">Get in touch</a>
+            </div>
+        </section>
+
+        <section class="section-projects" id="projects">
+            <h2 class="section-title">Selected Projects</h2>
+
+            <!-- Project 1: DevOps Terminal -->
+            <div class="project-card">
+                <div class="project-info">
+                    <span class="project-tag">Featured Project</span>
+                    <h3 class="project-name">DevOps Terminal</h3>
+                    <p class="project-desc">A premium macOS terminal emulator client built with Tauri, Rust, and React. It features multi-tab SSH, Remote Desktop (RDP) integration, secure SFTP file management, and hardware-bound AES-256 keychain encryption. Built-in Gemini AI assists in diagnosing console errors and generating shell commands.</p>
+                    <ul class="tech-list">
+                        <li class="tech-item">Rust</li>
+                        <li class="tech-item">Tauri v2</li>
+                        <li class="tech-item">React</li>
+                        <li class="tech-item">TypeScript</li>
+                        <li class="tech-item">Keychain API</li>
+                        <li class="tech-item">Gemini AI</li>
+                    </ul>
+                    <a href="https://andrey-tomin.github.io/terminal-git-page/" target="_blank" class="btn btn-secondary">Visit Website</a>
+                </div>
+                <div class="project-preview">
+                    <div class="project-icon-box">&gt;_</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-skills" id="skills">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-category">DevOps & Cloud</div>
+                    <ul class="skill-list">
+                        <li>CI/CD Pipelines (GitHub Actions)</li>
+                        <li>Docker & Containerization</li>
+                        <li>Linux System Administration</li>
+                        <li>Server Monitoring (CPU/Network load)</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-category">App Development</div>
+                    <ul class="skill-list">
+                        <li>Rust & Tauri Framework</li>
+                        <li>React, TypeScript, ES6+</li>
+                        <li>HTML5 / CSS3 / Tailwind</li>
+                        <li>Desktop App Packaging</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-category">Security & Architectures</div>
+                    <ul class="skill-list">
+                        <li>Hardware-bound Encryption</li>
+                        <li>macOS Keychain Integration</li>
+                        <li>Local-first Data Storage</li>
+                        <li>SSH & RDP Security protocols</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Andrey Tomin. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">
+            <a href="mailto:support@devopsterminal.app">support@devopsterminal.app</a>
+        </p>
+    </footer>
+</body>
+</html>
